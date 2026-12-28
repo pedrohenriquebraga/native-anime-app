@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.flowapps.tsukiplay.R
+import com.flowapps.tsukiplay.data.models.AnimeItem
 import com.flowapps.tsukiplay.ui.theme.TsukiPlayTheme
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
@@ -43,12 +44,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @Composable
 fun FeaturedAnimeSliderComponent(
     modifier: Modifier = Modifier,
-    animes: List<String> = listOf(
-        "https://a.storyblok.com/f/178900/1920x1080/93e02821f5/the-apothecary-diaries-season-3-key-art.png/m/1200x0/filters:quality(95)format(webp)",
-        "https://a.storyblok.com/f/178900/1920x1080/93e02821f5/the-apothecary-diaries-season-3-key-art.png/m/1200x0/filters:quality(95)format(webp)",
-        "https://a.storyblok.com/f/178900/1920x1080/93e02821f5/the-apothecary-diaries-season-3-key-art.png/m/1200x0/filters:quality(95)format(webp)",
-        "https://a.storyblok.com/f/178900/1920x1080/93e02821f5/the-apothecary-diaries-season-3-key-art.png/m/1200x0/filters:quality(95)format(webp)",
-    )
+    animes: List<AnimeItem>
 ) {
     if (animes.isEmpty()) return
 
@@ -72,7 +68,7 @@ fun FeaturedAnimeSliderComponent(
             pageSpacing = 12.dp,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(210.dp)
+                .height(275.dp)
         ) { page ->
             val anime = animes[page]
             Box(
@@ -83,10 +79,10 @@ fun FeaturedAnimeSliderComponent(
 
                 ) {
                 AsyncImage(
-                    model = if (LocalInspectionMode.current) R.drawable.placeholder else anime,
+                    model = if (LocalInspectionMode.current) R.drawable.placeholder else anime.images.jpg.largeImageUrl,
                     placeholder = painterResource(R.drawable.placeholder),
                     error = painterResource(R.drawable.placeholder),
-                    contentDescription = "Anime",
+                    contentDescription = "Anime ${anime.title}",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
                 )
@@ -99,12 +95,12 @@ fun FeaturedAnimeSliderComponent(
                                     Color.Transparent,
                                     MaterialTheme.colorScheme.background.copy(alpha = 0.75f)
                                 ),
-                                startY = 120f
+                                startY = 100f
                             )
                         )
                 )
                 Text(
-                    text = "Diário de uma apotecária",
+                    text = anime.titleEnglish ?: anime.title,
                     fontWeight = FontWeight.Bold,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1,
@@ -133,13 +129,5 @@ fun FeaturedAnimeSliderComponent(
                 }
             }
         }
-    }
-}
-
-@Preview
-@Composable
-fun FeaturedAnimeSliderPreview() {
-    TsukiPlayTheme() {
-        FeaturedAnimeSliderComponent()
     }
 }

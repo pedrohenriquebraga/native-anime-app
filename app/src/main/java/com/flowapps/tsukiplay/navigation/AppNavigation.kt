@@ -16,15 +16,18 @@ import androidx.compose.material3.NavigationBarItemColors
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.flowapps.tsukiplay.components.HeaderComponent
+import com.flowapps.tsukiplay.data.models.AnimeViewModel
 import com.flowapps.tsukiplay.screens.HomeScreen
 
 data class BottomTab(
@@ -41,7 +44,10 @@ private val bottomTabs = listOf(
 )
 
 @Composable
-fun AppNavigation() {
+fun AppNavigation(
+    animeViewModel: AnimeViewModel = viewModel()
+) {
+    val uiState by animeViewModel.uiState.collectAsState()
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
@@ -105,7 +111,9 @@ fun AppNavigation() {
             modifier = Modifier.padding(innerPadding)
         ) {
             composable("home") {
-                HomeScreen(onAnimePress = {})
+                HomeScreen(onAnimePress = {}, uiState = uiState, onRetry = {
+                    animeViewModel.loadHomeData()
+                })
             }
         }
     }
