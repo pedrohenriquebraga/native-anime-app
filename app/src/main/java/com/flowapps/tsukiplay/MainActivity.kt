@@ -20,8 +20,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             TsukiPlayTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-
-
+                    com.flowapps.tsukiplay.screens.HomeScreen(
+                        modifier = Modifier.padding(innerPadding)
+                    )
                 }
             }
         }

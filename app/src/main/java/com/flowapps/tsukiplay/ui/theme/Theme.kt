@@ -9,17 +9,22 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
     primary = Primary,
     background = BackgroundDark,
+    onBackground = Color.White,
+    onSurface = Color.White,
     surfaceContainer = ShapeDark
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = Primary,
     background = BackgroundLight,
+    onBackground = Color.Black,
+    onSurface = Color.Black,
     surfaceContainer = ShapeLight
 
     /* Other default colors to override

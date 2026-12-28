@@ -33,8 +33,7 @@ fun HeaderComponent(
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .statusBarsPadding()
-            .padding(16.dp)
-            .padding(top = 20.dp),
+            .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (showBack) {
@@ -53,6 +52,7 @@ fun HeaderComponent(
         ) {
             Text(
                 text = title,
+                color = MaterialTheme.colorScheme.onSurface
             )
         }
     }
