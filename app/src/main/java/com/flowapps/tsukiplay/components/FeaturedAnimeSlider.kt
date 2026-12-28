@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.BrushPainter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -82,8 +83,9 @@ fun FeaturedAnimeSliderComponent(
 
                 ) {
                 AsyncImage(
-                    model = anime,
+                    model = if (LocalInspectionMode.current) R.drawable.placeholder else anime,
                     placeholder = painterResource(R.drawable.placeholder),
+                    error = painterResource(R.drawable.placeholder),
                     contentDescription = "Anime",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
@@ -125,7 +127,7 @@ fun FeaturedAnimeSliderComponent(
                         .height(6.dp)
                         .width(if (isSelected) 12.dp else 6.dp)
                         .clip(CircleShape)
-                        .background(if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer)
+                        .background(if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f))
                 ) {
 
                 }

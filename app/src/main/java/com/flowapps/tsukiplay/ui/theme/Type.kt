@@ -14,6 +14,7 @@ val FredokaFamily = FontFamily(
     Font(R.font.fredoka_regular, FontWeight.Normal),
     Font(R.font.fredoka_bold, FontWeight.Bold),
     Font(R.font.fredoka_light, FontWeight.Light),
+    Font(R.font.fredoka_semibold, weight = FontWeight.SemiBold)
 
 )
 val Typography = Typography(

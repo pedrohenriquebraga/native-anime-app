@@ -1,6 +1,5 @@
 package com.flowapps.tsukiplay.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -14,35 +13,33 @@ import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
     primary = Primary,
+    onPrimary = Color.White,
     background = BackgroundDark,
     onBackground = Color.White,
+    surface = BackgroundDark,
     onSurface = Color.White,
-    surfaceContainer = ShapeDark
+    surfaceContainer = ShapeDark,
+    surfaceVariant = ShapeDark,
+    onSurfaceVariant = Color.White
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = Primary,
+    onPrimary = Color.White,
     background = BackgroundLight,
     onBackground = Color.Black,
+    surface = BackgroundLight,
     onSurface = Color.Black,
-    surfaceContainer = ShapeLight
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    surfaceContainer = ShapeLight,
+    surfaceVariant = ShapeLight,
+    onSurfaceVariant = Color.Black
 )
 
 @Composable
 fun TsukiPlayTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
