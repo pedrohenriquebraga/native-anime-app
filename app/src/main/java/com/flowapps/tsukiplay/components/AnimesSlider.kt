@@ -39,7 +39,7 @@ import com.flowapps.tsukiplay.ui.theme.TsukiPlayTheme
 fun AnimesSliderComponent(
     modifier: Modifier = Modifier,
     animes: List<AnimeItem>,
-    onAnimePress: () -> Unit,
+    onAnimePress: (anime: AnimeItem) -> Unit,
     title: String
 ) {
     Column(

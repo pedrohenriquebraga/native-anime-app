@@ -17,7 +17,8 @@ import com.flowapps.tsukiplay.ui.theme.TsukiPlayTheme
 
 @Composable
 fun HomeScreen(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onAnimePress: (anime: AnimeItem) -> Unit
 ) {
     LazyColumn(
         modifier = modifier
@@ -25,12 +26,11 @@ fun HomeScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         item {
-            HeaderComponent(title = "Bem-vindo")
             FeaturedAnimeSliderComponent()
             AnimesSliderComponent(
                 title = "Popular",
                 animes = sampleAnimes,
-                onAnimePress = {}
+                onAnimePress = onAnimePress
             )
             AnimesSliderComponent(
                 title = "Recomendados",
@@ -78,6 +78,6 @@ private val sampleAnimes = listOf(
 @Composable
 fun HomeScreenPreview() {
     TsukiPlayTheme {
-        HomeScreen()
+        HomeScreen(onAnimePress = {})
     }
 }

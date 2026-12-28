@@ -1,0 +1,112 @@
+package com.flowapps.tsukiplay.navigation
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemColors
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.flowapps.tsukiplay.components.HeaderComponent
+import com.flowapps.tsukiplay.screens.HomeScreen
+
+data class BottomTab(
+    val route: String,
+    val label: String,
+    val icon: ImageVector
+)
+
+private val bottomTabs = listOf(
+    BottomTab("home", "Início", Icons.Default.Home),
+    BottomTab("explorer", "Explorar", Icons.Default.Explore),
+    BottomTab("favorites", "Favoritos", Icons.Default.Favorite),
+    BottomTab("settings", "Ajustes", Icons.Default.Settings)
+)
+
+@Composable
+fun AppNavigation() {
+    val navController = rememberNavController()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+
+    val showBottomBar = currentRoute in bottomTabs.map { it.route }
+
+    Scaffold(
+        topBar = {
+            val title = when (currentRoute) {
+                "home" -> "Bem-vindo"
+                "favorites" -> "Favoritos"
+                "explorer" -> "Explorar"
+                "settings" -> "Ajustes"
+                else -> ""
+            }
+            HeaderComponent(title = title, onBack = {
+                navController.popBackStack()
+            }, showBack = !showBottomBar)
+        },
+        bottomBar = {
+            if (showBottomBar) {
+                NavigationBar(
+                    modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainer)
+                ) {
+                    bottomTabs.forEach { tab ->
+                        NavigationBarItem(
+                            selected = currentRoute == tab.route,
+                            onClick = {
+                                navController.navigate(tab.route) {
+                                    popUpTo(navController.graph.startDestinationId) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
+                            icon = {
+                                Icon(tab.icon, contentDescription = tab.route)
+                            },
+                            label = { Text(text = tab.label) },
+                            colors = NavigationBarItemColors(
+                                selectedIconColor = MaterialTheme.colorScheme.primary,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                                selectedIndicatorColor = MaterialTheme.colorScheme.primary.copy(
+                                    alpha = 0.5f
+                                ),
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurface,
+                                unselectedTextColor = MaterialTheme.colorScheme.onSurface,
+                                disabledIconColor = Color.Gray,
+                                disabledTextColor = Color.Gray
+                            )
+                        )
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = "home",
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            composable("home") {
+                HomeScreen(onAnimePress = {})
+            }
+        }
+    }
+}
