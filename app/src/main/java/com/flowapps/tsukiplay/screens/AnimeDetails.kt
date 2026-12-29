@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.flowapps.tsukiplay.R
 import com.flowapps.tsukiplay.components.NewsSliderComponent
+import com.flowapps.tsukiplay.components.TrailerPlayerComponent
 import com.flowapps.tsukiplay.data.models.AnimeDetailsState
 import com.flowapps.tsukiplay.data.models.AnimeItem
 import com.flowapps.tsukiplay.data.models.NewsItem
@@ -191,15 +192,18 @@ fun AnimeDetailsScreen(
                             fontSize = 24.sp
                         )
 
-                        // TODO: ADICIONAR IFRAME DO YOUTUBE PARA O TRAILER
+                        if (anime.trailer != null)
+                            TrailerPlayerComponent(
+                                youtubeId = anime.trailer.youtubeId ?: ""
+                            )
 
 
                         if (news.isNotEmpty()) {
-                        Text(
-                            text = "Noticías",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 24.sp
-                        )
+                            Text(
+                                text = "Noticías",
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 24.sp
+                            )
                             NewsSliderComponent(news)
 
                         }

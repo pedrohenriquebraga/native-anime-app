@@ -52,7 +52,14 @@ data class AnimeItem(
     val rating: String,
     val subtitle: String? = null,
     val synopsis: String? = null,
-    val score: Double? = null
+    val score: Double? = null,
+    val trailer: TrailerData?
+)
+
+@Serializable
+data class TrailerData(
+    @SerialName("youtube_id")
+    val youtubeId: String?
 )
 
 @Serializable
@@ -88,7 +95,8 @@ fun AnimeEntry.toAnimeItem(): AnimeItem {
         year = null,
         duration = "",
         rating = "",
-        subtitle = null
+        subtitle = null,
+        trailer = null
     )
 }
 
