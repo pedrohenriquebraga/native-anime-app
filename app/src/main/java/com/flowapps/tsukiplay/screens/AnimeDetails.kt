@@ -89,6 +89,10 @@ fun AnimeDetailsScreen(
         is AnimeDetailsState.Success -> {
             val anime = detailsState.details
             val news = detailsState.news
+            val genres = if (!anime.genres.isNullOrEmpty())
+                anime.genres.map { it -> it.name}
+                    .joinToString(", ")
+                else ""
 
             LazyColumn(
                 modifier = modifier
@@ -137,7 +141,7 @@ fun AnimeDetailsScreen(
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = "${anime.year} | Drama, Mistério",
+                                text = "${anime.year} | $genres",
                                 fontWeight = FontWeight.Light,
                                 fontSize = 12.sp,
                                 color = Color.Gray

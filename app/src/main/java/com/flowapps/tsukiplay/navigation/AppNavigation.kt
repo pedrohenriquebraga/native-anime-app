@@ -35,6 +35,7 @@ import androidx.navigation.navArgument
 import com.flowapps.tsukiplay.components.HeaderComponent
 import com.flowapps.tsukiplay.data.models.AnimeViewModel
 import com.flowapps.tsukiplay.screens.AnimeDetailsScreen
+import com.flowapps.tsukiplay.screens.ExplorerScreen
 import com.flowapps.tsukiplay.screens.HomeScreen
 
 data class BottomTab(
@@ -130,6 +131,17 @@ fun AppNavigation(
                 }, uiState = uiState, onRetry = {
                     animeViewModel.loadHomeData()
                 })
+            }
+
+            composable("explorer") {
+                val explorerState by animeViewModel.explorerState.collectAsState()
+
+                ExplorerScreen(
+                    explorerState = explorerState,
+                    onLoadExplorer = {
+                        animeViewModel.loadExplorer()
+                    }
+                )
             }
 
             composable(

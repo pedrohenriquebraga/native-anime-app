@@ -33,6 +33,8 @@ fun HomeScreen(
     uiState: AnimeUIState,
     onRetry: () -> Unit
 ) {
+
+
     when (uiState) {
         is AnimeUIState.Loading -> {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

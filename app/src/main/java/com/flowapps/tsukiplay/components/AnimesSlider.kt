@@ -54,7 +54,7 @@ fun AnimesSliderComponent(
             color = MaterialTheme.colorScheme.onBackground
         )
         LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             items(animes) { anime ->
                 val subtitle = listOfNotNull(

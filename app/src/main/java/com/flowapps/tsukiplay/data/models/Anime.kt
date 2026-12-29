@@ -37,12 +37,11 @@ data class AnimeItem(
     val title: String,
     @SerialName("title_english")
     val titleEnglish: String?,
-
     @SerialName("title_japanese")
     val titleJapanese: String?,
-
     @SerialName("title_synonyms")
     val titleSynonyms: List<String>?,
+    val genres: List<AnimeGenre>? = null,
     val url: String,
     val images: AnimeImage,
     val type: String,

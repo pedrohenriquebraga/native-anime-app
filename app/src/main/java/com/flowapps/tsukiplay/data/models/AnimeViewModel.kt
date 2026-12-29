@@ -24,12 +24,22 @@ sealed interface AnimeDetailsState {
     data class Error(val message: String) : AnimeDetailsState
 }
 
+sealed interface AnimeExplorerState {
+    data object Loading: AnimeExplorerState
+    data class Success(val genres: List<AnimeGenre>): AnimeExplorerState
+    data class Error(val message: String): AnimeExplorerState
+}
+
 class AnimeViewModel() : ViewModel() {
     private val _uiState = MutableStateFlow<AnimeUIState>(AnimeUIState.Loading)
     val uiState: StateFlow<AnimeUIState> = _uiState.asStateFlow()
 
     private val _detailState = MutableStateFlow<AnimeDetailsState>(AnimeDetailsState.Loading)
     val detailState: StateFlow<AnimeDetailsState> = _detailState.asStateFlow()
+
+    private val _explorerState = MutableStateFlow<AnimeExplorerState>(AnimeExplorerState.Loading)
+    val explorerState: StateFlow<AnimeExplorerState> = _explorerState.asStateFlow()
+
 
     init {
         loadHomeData()
@@ -70,6 +80,19 @@ class AnimeViewModel() : ViewModel() {
                 _detailState.value = AnimeDetailsState.Error(
                     e.localizedMessage ?: "Não foi possível carregar os detalhes"
                 )
+            }
+        }
+    }
+
+    fun loadExplorer() {
+        viewModelScope.launch {
+            _explorerState.value = AnimeExplorerState.Loading
+            try {
+                val genresResponse = RetrofitClient.api.getAnimeGenres()
+
+                _explorerState.value = AnimeExplorerState.Success(genres = genresResponse.data)
+            } catch (e: Exception) {
+                AnimeExplorerState.Error(e.localizedMessage ?: "Não foi possível carregar o explorar")
             }
         }
     }

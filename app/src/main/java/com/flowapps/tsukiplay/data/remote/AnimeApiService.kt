@@ -1,5 +1,6 @@
 package com.flowapps.tsukiplay.data.remote
 
+import com.flowapps.tsukiplay.data.models.AnimeGenresResponse
 import com.flowapps.tsukiplay.data.models.AnimeResponse
 import com.flowapps.tsukiplay.data.models.AnimesResponse
 import com.flowapps.tsukiplay.data.models.NewsResponse
@@ -28,4 +29,7 @@ interface AnimeApiService {
     suspend fun getAnimeNewsById(
         @Path("id") id: Int
     ): NewsResponse
+
+    @GET("/genres/anime")
+    suspend fun getAnimeGenres(): AnimeGenresResponse
 }
