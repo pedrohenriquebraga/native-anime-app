@@ -70,7 +70,7 @@ fun AnimesSliderComponent(
                         .clickable(onClick = { onAnimePress(anime.id) })
                 ) {
                     AsyncImage(
-                        model = if (LocalInspectionMode.current) R.drawable.placeholder else anime.images.component1().url,
+                        model = if (LocalInspectionMode.current) R.drawable.placeholder else anime.images.jpg.url,
                         placeholder = painterResource(R.drawable.placeholder),
                         error = painterResource(R.drawable.placeholder),
                         contentDescription = "Anime",

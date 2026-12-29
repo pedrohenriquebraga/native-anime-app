@@ -18,9 +18,18 @@ sealed interface AnimeUIState {
     data class Error(val message: String) : AnimeUIState
 }
 
+sealed interface AnimeDetailsState {
+    data object Loading : AnimeDetailsState
+    data class Success(val details: AnimeItem, val news: List<NewsItem>) : AnimeDetailsState
+    data class Error(val message: String) : AnimeDetailsState
+}
+
 class AnimeViewModel() : ViewModel() {
     private val _uiState = MutableStateFlow<AnimeUIState>(AnimeUIState.Loading)
     val uiState: StateFlow<AnimeUIState> = _uiState.asStateFlow()
+
+    private val _detailState = MutableStateFlow<AnimeDetailsState>(AnimeDetailsState.Loading)
+    val detailState: StateFlow<AnimeDetailsState> = _detailState.asStateFlow()
 
     init {
         loadHomeData()
@@ -41,9 +50,27 @@ class AnimeViewModel() : ViewModel() {
                     recommendations = recommended
                 )
             } catch (e: Exception) {
-                _uiState.value = AnimeUIState.Error(e.localizedMessage ?: "Não foi possível carregar os dados da Home")
+                _uiState.value = AnimeUIState.Error(
+                    e.localizedMessage ?: "Não foi possível carregar os dados da Home"
+                )
             }
         }
     }
 
+    fun loadAnimeDetails(id: Int) {
+        viewModelScope.launch {
+            _detailState.value = AnimeDetailsState.Loading
+            try {
+                val animeDetails = RetrofitClient.api.getAnimeById(id)
+                val animeNews = RetrofitClient.api.getAnimeNewsById(id)
+
+                _detailState.value =
+                    AnimeDetailsState.Success(animeDetails.data, news = animeNews.data)
+            } catch (e: Exception) {
+                _detailState.value = AnimeDetailsState.Error(
+                    e.localizedMessage ?: "Não foi possível carregar os detalhes"
+                )
+            }
+        }
+    }
 }

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -32,7 +33,7 @@ fun HeaderComponent(
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .statusBarsPadding()
-            .padding(16.dp),
+            .padding(all = if (!showBack) 18.dp else 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (showBack) {
@@ -42,13 +43,13 @@ fun HeaderComponent(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                     contentDescription = "Botão de voltar",
-                    tint = MaterialTheme.colorScheme.onSurface
+                    tint = MaterialTheme.colorScheme.onSurface,
                 )
             }
         }
         Column(
             modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = if (!showBack) Alignment.CenterHorizontally else Alignment.Start
         ) {
             Text(
                 text = title,

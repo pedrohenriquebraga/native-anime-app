@@ -50,7 +50,9 @@ data class AnimeItem(
     val year: Int?,
     val duration: String,
     val rating: String,
-    val subtitle: String? = null
+    val subtitle: String? = null,
+    val synopsis: String? = null,
+    val score: Double? = null
 )
 
 @Serializable

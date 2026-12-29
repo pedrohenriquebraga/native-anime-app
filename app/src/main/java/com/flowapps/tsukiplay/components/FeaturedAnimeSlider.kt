@@ -44,7 +44,8 @@ import kotlin.time.Duration.Companion.milliseconds
 @Composable
 fun FeaturedAnimeSliderComponent(
     modifier: Modifier = Modifier,
-    animes: List<AnimeItem>
+    animes: List<AnimeItem>,
+    onAnimePress: (id: Int) -> Unit
 ) {
     if (animes.isEmpty()) return
 
@@ -74,7 +75,7 @@ fun FeaturedAnimeSliderComponent(
             Box(
                 modifier = modifier
                     .fillMaxSize()
-                    .clickable(onClick = {})
+                    .clickable(onClick = { onAnimePress(anime.id) })
                     .clip(RoundedCornerShape(12.dp)),
 
                 ) {

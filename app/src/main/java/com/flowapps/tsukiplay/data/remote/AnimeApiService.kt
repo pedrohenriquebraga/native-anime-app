@@ -2,6 +2,7 @@ package com.flowapps.tsukiplay.data.remote
 
 import com.flowapps.tsukiplay.data.models.AnimeResponse
 import com.flowapps.tsukiplay.data.models.AnimesResponse
+import com.flowapps.tsukiplay.data.models.NewsResponse
 import com.flowapps.tsukiplay.data.models.RecommendationsResponse
 import retrofit2.http.GET
 import retrofit2.http.Path
@@ -18,8 +19,13 @@ interface AnimeApiService {
         @Query("limit") limit: Int = 20
     ): RecommendationsResponse
 
-    @GET("anime/{id}")
+    @GET("anime/{id}/full")
     suspend fun getAnimeById(
         @Path("id") id: Int
     ): AnimeResponse
+
+    @GET("anime/{id}/news")
+    suspend fun getAnimeNewsById(
+        @Path("id") id: Int
+    ): NewsResponse
 }

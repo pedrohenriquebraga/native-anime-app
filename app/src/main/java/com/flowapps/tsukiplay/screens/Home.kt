@@ -61,7 +61,7 @@ fun HomeScreen(
                     .background(MaterialTheme.colorScheme.background)
             ) {
                 item {
-                    FeaturedAnimeSliderComponent(animes = uiState.topAnimes.shuffled().take(10))
+                FeaturedAnimeSliderComponent(animes = uiState.topAnimes.shuffled().take(10), onAnimePress = onAnimePress)
                     AnimesSliderComponent(
                         title = "Popular",
                         animes = uiState.topAnimes,

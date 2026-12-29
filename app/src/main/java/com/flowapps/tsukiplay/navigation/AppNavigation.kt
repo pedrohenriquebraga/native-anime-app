@@ -18,16 +18,22 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.flowapps.tsukiplay.components.HeaderComponent
 import com.flowapps.tsukiplay.data.models.AnimeViewModel
+import com.flowapps.tsukiplay.screens.AnimeDetailsScreen
 import com.flowapps.tsukiplay.screens.HomeScreen
 
 data class BottomTab(
@@ -53,6 +59,7 @@ fun AppNavigation(
     val currentRoute = navBackStackEntry?.destination?.route
 
     val showBottomBar = currentRoute in bottomTabs.map { it.route }
+    var detailTitle by remember { mutableStateOf("Detalhes") }
 
     Scaffold(
         topBar = {
@@ -61,7 +68,9 @@ fun AppNavigation(
                 "favorites" -> "Favoritos"
                 "explorer" -> "Explorar"
                 "settings" -> "Ajustes"
-                else -> ""
+                else -> {
+                    if (currentRoute?.startsWith("details/") == true) detailTitle else ""
+                }
             }
             HeaderComponent(title = title, onBack = {
                 navController.popBackStack()
@@ -111,9 +120,26 @@ fun AppNavigation(
             modifier = Modifier.padding(innerPadding)
         ) {
             composable("home") {
-                HomeScreen(onAnimePress = {}, uiState = uiState, onRetry = {
+                HomeScreen(onAnimePress = { id ->
+                    navController.navigate("details/$id")
+                }, uiState = uiState, onRetry = {
                     animeViewModel.loadHomeData()
                 })
+            }
+
+            composable(
+                route = "details/{animeId}",
+                arguments = listOf(navArgument("animeId") { type = NavType.IntType })
+            ) { backEntry ->
+                val animeId = backEntry.arguments?.getInt("animeId") ?: return@composable
+                val detailsState by animeViewModel.detailState.collectAsState()
+
+                AnimeDetailsScreen(
+                    onLoadDetails = { it -> animeViewModel.loadAnimeDetails(it) },
+                    detailsState = detailsState,
+                    animeId = animeId,
+                    onTitleChange = { it -> detailTitle = it}
+                )
             }
         }
     }
