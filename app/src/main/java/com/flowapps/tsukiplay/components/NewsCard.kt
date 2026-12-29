@@ -2,6 +2,7 @@ package com.flowapps.tsukiplay.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -64,21 +65,22 @@ fun NewsSliderComponent(
                 ) {
                     Text(
                         text = newsItem.title,
-                        fontSize = 12.sp,
+                        fontSize = 14.sp,
                         lineHeight = 12.sp,
                         maxLines = 2,
                         fontWeight = FontWeight.Bold,
                         overflow = TextOverflow.Ellipsis,
                         color = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier
+                        modifier = Modifier.height(30.dp)
                     )
 
                     Text(
                         text = newsItem.excerpt,
-                        fontSize = 10.sp,
+                        fontSize = 14.sp,
                         lineHeight = 12.sp,
                         overflow = TextOverflow.Ellipsis,
                         color = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.height(80.dp)
                     )
 
                     Button(
@@ -91,8 +93,7 @@ fun NewsSliderComponent(
                     ) {
                         Text(
                             text = "Ver notícia completa",
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Light
+                            fontSize = 12.sp,
                         )
                     }
                 }

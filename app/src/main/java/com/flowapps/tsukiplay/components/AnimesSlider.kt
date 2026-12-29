@@ -50,7 +50,7 @@ fun AnimesSliderComponent(
         Text(
             text = title,
             fontWeight = FontWeight.Bold,
-            fontSize = 22.sp,
+            fontSize = 24.sp,
             color = MaterialTheme.colorScheme.onBackground
         )
         LazyRow(
@@ -82,7 +82,7 @@ fun AnimesSliderComponent(
                     )
                     Text(
                         text = anime.titleEnglish ?: anime.title,
-                        fontSize = 14.sp,
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         lineHeight = 16.sp,
                         maxLines = 2,
@@ -97,7 +97,7 @@ fun AnimesSliderComponent(
                         Text(
                             text = subtitle,
                             fontWeight = FontWeight.Normal,
-                            fontSize = 12.sp,
+                            fontSize = 14.sp,
                             color = Color.Gray
                         )
                     }

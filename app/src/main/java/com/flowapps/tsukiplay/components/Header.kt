@@ -17,8 +17,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.flowapps.tsukiplay.ui.theme.TsukiPlayTheme
 
 @Composable
@@ -44,6 +46,7 @@ fun HeaderComponent(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                     contentDescription = "Botão de voltar",
                     tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = modifier.size(25.dp)
                 )
             }
         }
@@ -55,6 +58,9 @@ fun HeaderComponent(
                 text = title,
                 fontWeight = FontWeight.Normal,
                 color = MaterialTheme.colorScheme.onSurface,
+                fontSize = 18.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
