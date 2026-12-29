@@ -77,7 +77,8 @@ fun NewsSliderComponent(
                     Text(
                         text = newsItem.excerpt,
                         fontSize = 14.sp,
-                        lineHeight = 12.sp,
+                        lineHeight = 15.sp,
+                        maxLines = 5,
                         overflow = TextOverflow.Ellipsis,
                         color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.height(80.dp)

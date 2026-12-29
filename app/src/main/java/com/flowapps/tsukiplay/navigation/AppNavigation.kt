@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -57,6 +58,7 @@ fun AppNavigation(
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
+    val isDetailsRoute = currentRoute?.startsWith("details/") == true
 
     val showBottomBar = currentRoute in bottomTabs.map { it.route }
     var detailTitle by remember { mutableStateOf("Detalhes") }
@@ -69,12 +71,12 @@ fun AppNavigation(
                 "explorer" -> "Explorar"
                 "settings" -> "Ajustes"
                 else -> {
-                    if (currentRoute?.startsWith("details/") == true) detailTitle else ""
+                    if (isDetailsRoute) detailTitle else ""
                 }
             }
             HeaderComponent(title = title, onBack = {
                 navController.popBackStack()
-            }, showBack = !showBottomBar)
+            }, showBack = !showBottomBar, isTransparent = isDetailsRoute)
         },
         bottomBar = {
             if (showBottomBar) {
@@ -117,7 +119,10 @@ fun AppNavigation(
         NavHost(
             navController = navController,
             startDestination = "home",
-            modifier = Modifier.padding(innerPadding)
+            modifier = Modifier.padding(
+                top = if (isDetailsRoute) 0.dp else innerPadding.calculateTopPadding(),
+                bottom = innerPadding.calculateBottomPadding()
+            )
         ) {
             composable("home") {
                 HomeScreen(onAnimePress = { id ->
@@ -138,7 +143,7 @@ fun AppNavigation(
                     onLoadDetails = { it -> animeViewModel.loadAnimeDetails(it) },
                     detailsState = detailsState,
                     animeId = animeId,
-                    onTitleChange = { it -> detailTitle = it}
+                    onTitleChange = { it -> detailTitle = it }
                 )
             }
         }

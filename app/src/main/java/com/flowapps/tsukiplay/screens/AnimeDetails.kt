@@ -103,7 +103,7 @@ fun AnimeDetailsScreen(
 
                     ) {
                         AsyncImage(
-                            model = if (LocalInspectionMode.current) R.drawable.placeholder else anime.images.jpg.url,
+                            model = if (LocalInspectionMode.current) R.drawable.placeholder else anime.images.jpg.largeImageUrl,
                             placeholder = painterResource(R.drawable.placeholder),
                             error = painterResource(R.drawable.placeholder),
                             contentDescription = "Anime",

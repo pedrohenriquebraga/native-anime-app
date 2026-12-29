@@ -16,6 +16,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -28,12 +30,29 @@ fun HeaderComponent(
     modifier: Modifier = Modifier,
     title: String = "Teste",
     showBack: Boolean = false,
+    isTransparent: Boolean = false,
     onBack: () -> Unit = {}
 ) {
+
+    val contentColor = if (isTransparent) Color.White else MaterialTheme.colorScheme.onSurface
+
+    val backgroundModifier = if (isTransparent) {
+        Modifier.background(
+            Brush.verticalGradient(
+                colors = listOf(
+                    MaterialTheme.colorScheme.background.copy(alpha = 1f),
+                    Color.Transparent
+                ),
+            )
+        )
+    } else {
+        Modifier.background(MaterialTheme.colorScheme.surfaceContainer)
+    }
+
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .then(backgroundModifier)
             .statusBarsPadding()
             .padding(all = if (!showBack) 18.dp else 6.dp),
         verticalAlignment = Alignment.CenterVertically
