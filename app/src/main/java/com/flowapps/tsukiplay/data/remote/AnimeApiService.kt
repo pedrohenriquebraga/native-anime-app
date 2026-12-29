@@ -32,4 +32,12 @@ interface AnimeApiService {
 
     @GET("/genres/anime")
     suspend fun getAnimeGenres(): AnimeGenresResponse
+
+    @GET("/news")
+    suspend fun getNews(
+        @Query("limit") limit: Int = 20
+    ): NewsResponse
+
+    @GET("/seasons/now")
+    suspend fun getAnimeSeasonsNow(): AnimesResponse
 }

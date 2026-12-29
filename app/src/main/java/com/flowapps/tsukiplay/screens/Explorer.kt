@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
@@ -44,6 +45,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.flowapps.tsukiplay.components.AnimesSliderComponent
+import com.flowapps.tsukiplay.components.NewsSliderComponent
 import com.flowapps.tsukiplay.data.models.AnimeExplorerState
 import com.flowapps.tsukiplay.ui.theme.TsukiPlayTheme
 
@@ -51,7 +54,8 @@ import com.flowapps.tsukiplay.ui.theme.TsukiPlayTheme
 fun ExplorerScreen(
     modifier: Modifier = Modifier,
     explorerState: AnimeExplorerState,
-    onLoadExplorer: () -> Unit = {}
+    onLoadExplorer: () -> Unit = {},
+    onAnimePress: (id: Int) -> Unit = {}
 ) {
     var searchQuery by remember { mutableStateOf("") }
     var visibleGenres by remember { mutableStateOf(6) }
@@ -83,6 +87,9 @@ fun ExplorerScreen(
 
         is AnimeExplorerState.Success -> {
             val genres = explorerState.genres
+            val news = explorerState.news
+            val seasonNow = explorerState.seasonNow
+
             LazyColumn(
                 contentPadding = PaddingValues(vertical = 12.dp),
                 modifier = modifier
@@ -203,7 +210,8 @@ fun ExplorerScreen(
                             Button(
                                 onClick = {
                                     if (hasMoreGenres) {
-                                        visibleGenres = (visibleGenres + 12).coerceAtMost(genres.size)
+                                        visibleGenres =
+                                            (visibleGenres + 12).coerceAtMost(genres.size)
                                     } else {
                                         visibleGenres = 6
                                     }
@@ -220,7 +228,10 @@ fun ExplorerScreen(
                 }
 
                 item {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.padding(horizontal = 10.dp)
+                    ) {
                         Text(
                             text = "Notícias",
                             fontSize = 20.sp,
@@ -228,12 +239,20 @@ fun ExplorerScreen(
                             color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.padding(horizontal = 12.dp)
                         )
-                        LazyRow(
-                            contentPadding = PaddingValues(horizontal = 12.dp),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-        //                     items(news) { newsItem -> NewsCard(...) }
-                        }
+                        NewsSliderComponent(news)
+                    }
+                }
+
+                item {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.padding(horizontal = 10.dp)
+                    ) {
+                        AnimesSliderComponent(
+                            animes = seasonNow,
+                            onAnimePress = onAnimePress,
+                            title = "Animes da temporada"
+                        )
                     }
                 }
             }
@@ -245,6 +264,6 @@ fun ExplorerScreen(
 @Composable
 fun ExplorerScreenPreview() {
     TsukiPlayTheme {
-        ExplorerScreen(explorerState = AnimeExplorerState.Success(emptyList()))
+        ExplorerScreen(explorerState = AnimeExplorerState.Success(emptyList(), emptyList(), emptyList()))
     }
 }

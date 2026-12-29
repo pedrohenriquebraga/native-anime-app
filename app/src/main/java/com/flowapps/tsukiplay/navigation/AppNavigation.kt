@@ -138,6 +138,9 @@ fun AppNavigation(
 
                 ExplorerScreen(
                     explorerState = explorerState,
+                    onAnimePress = { id ->
+                        navController.navigate("details/$id")
+                    },
                     onLoadExplorer = {
                         animeViewModel.loadExplorer()
                     }

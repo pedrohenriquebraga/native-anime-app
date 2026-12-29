@@ -25,9 +25,14 @@ sealed interface AnimeDetailsState {
 }
 
 sealed interface AnimeExplorerState {
-    data object Loading: AnimeExplorerState
-    data class Success(val genres: List<AnimeGenre>): AnimeExplorerState
-    data class Error(val message: String): AnimeExplorerState
+    data object Loading : AnimeExplorerState
+    data class Success(
+        val genres: List<AnimeGenre>,
+        val news: List<NewsItem>,
+        val seasonNow: List<AnimeItem>
+    ) : AnimeExplorerState
+
+    data class Error(val message: String) : AnimeExplorerState
 }
 
 class AnimeViewModel() : ViewModel() {
@@ -89,10 +94,18 @@ class AnimeViewModel() : ViewModel() {
             _explorerState.value = AnimeExplorerState.Loading
             try {
                 val genresResponse = RetrofitClient.api.getAnimeGenres()
+                val newsResponse = RetrofitClient.api.getNews()
+                val seasonNowResponse = RetrofitClient.api.getAnimeSeasonsNow()
 
-                _explorerState.value = AnimeExplorerState.Success(genres = genresResponse.data)
+                _explorerState.value = AnimeExplorerState.Success(
+                    genres = genresResponse.data,
+                    news = newsResponse.data,
+                    seasonNow = seasonNowResponse.data
+                )
             } catch (e: Exception) {
-                AnimeExplorerState.Error(e.localizedMessage ?: "Não foi possível carregar o explorar")
+                AnimeExplorerState.Error(
+                    e.localizedMessage ?: "Não foi possível carregar o explorar"
+                )
             }
         }
     }
