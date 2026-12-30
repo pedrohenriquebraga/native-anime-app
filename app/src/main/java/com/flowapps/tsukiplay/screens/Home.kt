@@ -15,16 +15,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.flowapps.tsukiplay.components.AnimesSliderComponent
 import com.flowapps.tsukiplay.components.FeaturedAnimeSliderComponent
-import com.flowapps.tsukiplay.data.models.AnimeItem
-import com.flowapps.tsukiplay.data.models.AnimeImage
-import com.flowapps.tsukiplay.data.models.AnimeUIState
-import com.flowapps.tsukiplay.data.models.Title
+import com.flowapps.tsukiplay.data.views.AnimeUIState
 import com.flowapps.tsukiplay.data.models.toAnimeItem
-import com.flowapps.tsukiplay.ui.theme.TsukiPlayTheme
 
 @Composable
 fun HomeScreen(

@@ -1,8 +1,14 @@
-package com.flowapps.tsukiplay.data.models
+package com.flowapps.tsukiplay.data.views
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.flowapps.tsukiplay.data.models.AnimeEntry
+import com.flowapps.tsukiplay.data.models.AnimeGenre
+import com.flowapps.tsukiplay.data.models.AnimeItem
+import com.flowapps.tsukiplay.data.models.NewsItem
 import com.flowapps.tsukiplay.data.remote.RetrofitClient
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -102,15 +108,21 @@ class AnimeViewModel() : ViewModel() {
         viewModelScope.launch {
             _explorerState.value = AnimeExplorerState.Loading
             try {
-                val genresResponse = RetrofitClient.api.getAnimeGenres()
-                val newsResponse = RetrofitClient.api.getNews()
-                val seasonNowResponse = RetrofitClient.api.getAnimeSeasonsNow()
+                coroutineScope {
+                    async {
+                        val genresResponse = RetrofitClient.api.getAnimeGenres()
+                        val newsResponse = RetrofitClient.api.getNews()
+                        val seasonNowResponse = RetrofitClient.api.getAnimeSeasonsNow()
 
-                _explorerState.value = AnimeExplorerState.Success(
-                    genres = genresResponse.data,
-                    news = newsResponse.data,
-                    seasonNow = seasonNowResponse.data
-                )
+                        _explorerState.value = AnimeExplorerState.Success(
+                            genres = genresResponse.data,
+                            news = newsResponse.data,
+                            seasonNow = seasonNowResponse.data
+                        )
+                    }.await()
+
+                }
+
             } catch (e: Exception) {
                 AnimeExplorerState.Error(
                     e.localizedMessage ?: "Não foi possível carregar o explorar"

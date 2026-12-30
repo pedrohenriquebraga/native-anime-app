@@ -58,8 +58,8 @@ import coil3.compose.AsyncImage
 import com.flowapps.tsukiplay.R
 import com.flowapps.tsukiplay.components.AnimesSliderComponent
 import com.flowapps.tsukiplay.components.NewsSliderComponent
-import com.flowapps.tsukiplay.data.models.AnimeExplorerState
-import com.flowapps.tsukiplay.data.models.SearchUiState
+import com.flowapps.tsukiplay.data.views.AnimeExplorerState
+import com.flowapps.tsukiplay.data.views.SearchUiState
 import com.flowapps.tsukiplay.ui.theme.TsukiPlayTheme
 
 @Composable

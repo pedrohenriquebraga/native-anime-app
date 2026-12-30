@@ -6,7 +6,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -33,10 +32,12 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.flowapps.tsukiplay.components.HeaderComponent
-import com.flowapps.tsukiplay.data.models.AnimeViewModel
+import com.flowapps.tsukiplay.data.views.AnimeViewModel
+import com.flowapps.tsukiplay.data.views.SettingsViewModel
 import com.flowapps.tsukiplay.screens.AnimeDetailsScreen
 import com.flowapps.tsukiplay.screens.ExplorerScreen
 import com.flowapps.tsukiplay.screens.HomeScreen
+import com.flowapps.tsukiplay.screens.SettingsScreen
 
 data class BottomTab(
     val route: String,
@@ -127,7 +128,9 @@ fun AppNavigation(
         ) {
             composable("home") {
                 HomeScreen(onAnimePress = { id ->
-                    navController.navigate("details/$id")
+                    navController.navigate("details/$id") {
+                        restoreState = true
+                    }
                 }, uiState = uiState, onRetry = {
                     animeViewModel.loadHomeData()
                 })
@@ -147,6 +150,18 @@ fun AppNavigation(
                     onClearSearch = { animeViewModel.clearSearch() },
                     onLoadExplorer = {
                         animeViewModel.loadExplorer()
+                    }
+                )
+            }
+
+            composable("settings") {
+                val settingsViewModel: SettingsViewModel = viewModel()
+                val settings by settingsViewModel.settingsState.collectAsState()
+
+                SettingsScreen(
+                    settings = settings,
+                    onUpdateSetting = { newSettings ->
+                        settingsViewModel.updateSettings(newSettings)
                     }
                 )
             }
