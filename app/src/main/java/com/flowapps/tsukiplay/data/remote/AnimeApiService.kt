@@ -10,6 +10,14 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface AnimeApiService {
+
+    @GET("/anime")
+    suspend fun searchAnimesByQueryOrGenre(
+        @Query("q") q: String? = null,
+        @Query("genres") genre: Int? = null,
+        @Query("limit") limit: Int = 50,
+    ): AnimesResponse
+
     @GET("top/anime")
     suspend fun getTopAnimes(
         @Query("limit") limit: Int = 20

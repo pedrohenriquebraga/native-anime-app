@@ -135,12 +135,16 @@ fun AppNavigation(
 
             composable("explorer") {
                 val explorerState by animeViewModel.explorerState.collectAsState()
+                val searchState by animeViewModel.searchState.collectAsState()
 
                 ExplorerScreen(
                     explorerState = explorerState,
+                    searchState = searchState,
                     onAnimePress = { id ->
                         navController.navigate("details/$id")
                     },
+                    onSearch = { query, genre -> animeViewModel.searchAnime(query, genre) },
+                    onClearSearch = { animeViewModel.clearSearch() },
                     onLoadExplorer = {
                         animeViewModel.loadExplorer()
                     }

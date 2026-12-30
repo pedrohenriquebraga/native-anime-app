@@ -35,6 +35,13 @@ sealed interface AnimeExplorerState {
     data class Error(val message: String) : AnimeExplorerState
 }
 
+sealed interface SearchUiState {
+    data object Idle : SearchUiState
+    data object Loading : SearchUiState
+    data class Success(val search: List<AnimeItem>) : SearchUiState
+    data class Error(val message: String) : SearchUiState
+}
+
 class AnimeViewModel() : ViewModel() {
     private val _uiState = MutableStateFlow<AnimeUIState>(AnimeUIState.Loading)
     val uiState: StateFlow<AnimeUIState> = _uiState.asStateFlow()
@@ -45,6 +52,8 @@ class AnimeViewModel() : ViewModel() {
     private val _explorerState = MutableStateFlow<AnimeExplorerState>(AnimeExplorerState.Loading)
     val explorerState: StateFlow<AnimeExplorerState> = _explorerState.asStateFlow()
 
+    private val _searchState = MutableStateFlow<SearchUiState>(SearchUiState.Idle)
+    val searchState: StateFlow<SearchUiState> = _searchState.asStateFlow()
 
     init {
         loadHomeData()
@@ -108,5 +117,30 @@ class AnimeViewModel() : ViewModel() {
                 )
             }
         }
+    }
+
+    fun searchAnime(query: String? = null, genreId: Int? = null) {
+        if (query.isNullOrEmpty() && genreId == null) {
+            _searchState.value = SearchUiState.Idle
+        } else {
+            viewModelScope.launch {
+                _searchState.value = SearchUiState.Loading
+                try {
+                    val response = RetrofitClient.api.searchAnimesByQueryOrGenre(
+                        q = query?.trim(),
+                        genre = genreId
+                    )
+                    _searchState.value = SearchUiState.Success(response.data)
+                } catch (e: Exception) {
+                    _searchState.value = SearchUiState.Error(
+                        e.localizedMessage ?: "Não foi possível realizar a busca"
+                    )
+                }
+            }
+        }
+    }
+
+    fun clearSearch() {
+        _searchState.value = SearchUiState.Idle
     }
 }
