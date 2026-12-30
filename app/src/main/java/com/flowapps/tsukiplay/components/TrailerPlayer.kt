@@ -41,10 +41,10 @@ fun TrailerPlayerComponent(
         </head>
         <body>
             <iframe
-                src="https://www.youtube.com/embed/$youtubeId?rel=0&playsinline=1"
+                src="https://www.youtube.com/embed/$youtubeId?rel=0"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
+                allowfullscreen="1">
             </iframe>
         </body>
     """.trimIndent()

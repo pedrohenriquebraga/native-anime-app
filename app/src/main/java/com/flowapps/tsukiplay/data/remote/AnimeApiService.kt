@@ -20,11 +20,13 @@ interface AnimeApiService {
 
     @GET("top/anime")
     suspend fun getTopAnimes(
+        @Query("sfw") sfw: String = "false",
         @Query("limit") limit: Int = 20
     ): AnimesResponse
 
     @GET("recommendations/anime")
     suspend fun getRecommendationsAnimes(
+        @Query("sfw") sfw: String = "false",
         @Query("limit") limit: Int = 20
     ): RecommendationsResponse
 
@@ -39,7 +41,9 @@ interface AnimeApiService {
     ): NewsResponse
 
     @GET("/genres/anime")
-    suspend fun getAnimeGenres(): AnimeGenresResponse
+    suspend fun getAnimeGenres(
+        @Query("sfw") sfw: String = "false",
+    ): AnimeGenresResponse
 
     @GET("/news")
     suspend fun getNews(
@@ -47,5 +51,7 @@ interface AnimeApiService {
     ): NewsResponse
 
     @GET("/seasons/now")
-    suspend fun getAnimeSeasonsNow(): AnimesResponse
+    suspend fun getAnimeSeasonsNow(
+        @Query("sfw") sfw: String = "false"
+    ): AnimesResponse
 }

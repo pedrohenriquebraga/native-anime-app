@@ -102,7 +102,7 @@ fun ExplorerScreen(
         }
 
         is AnimeExplorerState.Success -> {
-            val genres = explorerState.genres
+            val genres = explorerState.genres.sortedBy { it.name }
             val news = explorerState.news
             val seasonNow = explorerState.seasonNow
 
@@ -391,7 +391,7 @@ fun ExplorerScreen(
                                     Button(
                                         onClick = {
                                             visibleGenres = if (hasMoreGenres) {
-                                                (visibleGenres + 12).coerceAtMost(genres.size)
+                                                (visibleGenres + 20).coerceAtMost(genres.size)
                                             } else {
                                                 6
                                             }
