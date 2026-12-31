@@ -50,7 +50,7 @@ data class AnimeItem(
     val duration: String,
     val rating: String,
     val subtitle: String? = null,
-    val synopsis: String? = null,
+    var synopsis: String? = null,
     val score: Double? = null,
     val trailer: TrailerData?
 )

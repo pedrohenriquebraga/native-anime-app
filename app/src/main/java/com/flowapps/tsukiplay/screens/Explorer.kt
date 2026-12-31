@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.flowapps.tsukiplay.R
+import com.flowapps.tsukiplay.components.AnimeCardRowComponent
 import com.flowapps.tsukiplay.components.AnimesSliderComponent
 import com.flowapps.tsukiplay.components.NewsSliderComponent
 import com.flowapps.tsukiplay.data.views.AnimeExplorerState
@@ -288,49 +289,7 @@ fun ExplorerScreen(
                             }
                         } else {
                             items(searchState.search, key = { it.id }) { anime ->
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable { onAnimePress(anime.id) }
-                                        .padding(horizontal = 12.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    AsyncImage(
-                                        model = if (LocalInspectionMode.current) R.drawable.placeholder else anime.images.component1().url,
-                                        placeholder = painterResource(R.drawable.placeholder),
-                                        error = painterResource(R.drawable.placeholder),
-                                        contentDescription = anime.title,
-                                        contentScale = ContentScale.Crop,
-                                        modifier = Modifier
-                                            .width(70.dp)
-                                            .height(100.dp)
-                                            .clip(RoundedCornerShape(10.dp))
-                                    )
-                                    Column(
-                                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                                        modifier = Modifier.weight(1f)
-                                    ) {
-                                        Text(
-                                            text = anime.titleEnglish ?: anime.title,
-                                            fontWeight = FontWeight.Bold,
-                                            maxLines = 2,
-                                            overflow = TextOverflow.Ellipsis,
-                                            color = MaterialTheme.colorScheme.onBackground
-                                        )
-                                        val subtitle = listOfNotNull(
-                                            anime.year?.toString(),
-                                            anime.episodes?.let { "$it episódios" }
-                                        ).joinToString(" - ")
-                                        if (subtitle.isNotEmpty()) {
-                                            Text(
-                                                text = subtitle,
-                                                fontSize = 12.sp,
-                                                color = Color.Gray
-                                            )
-                                        }
-                                    }
-                                }
+                                AnimeCardRowComponent(onAnimePress = onAnimePress, anime = anime)
                             }
                         }
                     }

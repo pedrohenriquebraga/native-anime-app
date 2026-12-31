@@ -30,7 +30,7 @@ data class NewsItem(
     @SerialName("mal_id")
     val id: Int,
     val url: String,
-    val title: String,
+    var title: String,
     val date: String,
     @SerialName("author_username")
     val author: String,
@@ -40,7 +40,7 @@ data class NewsItem(
     val forumUrl: String,
     val images: NewsImages,
     val comments: Int,
-    val excerpt: String,
+    var excerpt: String,
 )
 
 @Serializable

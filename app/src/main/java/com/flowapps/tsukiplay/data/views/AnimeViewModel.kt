@@ -8,16 +8,16 @@ import com.flowapps.tsukiplay.data.models.AnimeGenre
 import com.flowapps.tsukiplay.data.models.AnimeItem
 import com.flowapps.tsukiplay.data.models.NewsItem
 import com.flowapps.tsukiplay.data.remote.RetrofitClient
+import com.flowapps.tsukiplay.services.TranslationService
 import com.flowapps.tsukiplay.stores.SettingsDataStore
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlin.time.Duration.Companion.milliseconds
 
 sealed interface AnimeUIState {
     data object Loading : AnimeUIState
@@ -66,11 +66,18 @@ class AnimeViewModel(application: Application) : AndroidViewModel(application) {
     private val _searchState = MutableStateFlow<SearchUiState>(SearchUiState.Idle)
     val searchState: StateFlow<SearchUiState> = _searchState.asStateFlow()
 
+    private val detailsCache = mutableMapOf<Int, AnimeDetailsState.Success>()
+
     init {
         loadHomeData()
+        loadExplorer()
     }
 
-    fun loadHomeData() {
+    fun loadHomeData(forceRefresh: Boolean = false) {
+        if (!forceRefresh && _uiState.value is AnimeUIState.Success) {
+            return
+        }
+
         viewModelScope.launch {
             _uiState.value = AnimeUIState.Loading
             try {
@@ -102,20 +109,68 @@ class AnimeViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun loadAnimeDetails(id: Int) {
+    fun loadAnimeDetails(id: Int, forceRefresh: Boolean = false) {
+        val cached = detailsCache[id]
+        if (!forceRefresh && cached != null) {
+            _detailState.value = cached
+            return
+        }
+
         viewModelScope.launch {
             _detailState.value = AnimeDetailsState.Loading
+            val settings = settingsDataStore.settingsFlow.first()
+
             try {
                 coroutineScope {
                     val detailsDeferred = async { RetrofitClient.api.getAnimeById(id) }
                     val newsDeferred = async { RetrofitClient.api.getAnimeNewsById(id) }
 
-                    val animeDetails = detailsDeferred.await()
-                    val animeNews = newsDeferred.await()
+                    val animeDetailsResponse = detailsDeferred.await()
+                    val animeNewsResponse = newsDeferred.await()
 
-                    _detailState.value = AnimeDetailsState.Success(
-                        details = animeDetails.data, news = animeNews.data
+                    var animeDetails = animeDetailsResponse.data
+                    var animeNews = animeNewsResponse.data
+
+                    if (settings.translate) {
+                        val translator = TranslationService()
+
+                        val synopsisJob = async {
+                            if (!animeDetails.synopsis.isNullOrBlank()) {
+                                translator.translate(animeDetails.synopsis)
+                            } else null
+                        }
+
+                        val newsJobs = animeNews.map { news ->
+                            async {
+                                val limitedExcerpt = news.excerpt.take(200)
+                                val titleDeferred = async { translator.translate(news.title) }
+                                val excerptDeferred = async { translator.translate(limitedExcerpt) }
+
+                                val translatedTitle = titleDeferred.await()
+                                val translatedExcerpt = excerptDeferred.await()
+
+                                news.copy(
+                                    title = if (!translatedTitle.isNullOrBlank()) translatedTitle else news.title,
+                                    excerpt = if (!translatedExcerpt.isNullOrBlank()) translatedExcerpt else limitedExcerpt
+                                )
+                            }
+                        }
+
+                        val translatedSynopsis = synopsisJob.await()
+                        animeNews = newsJobs.awaitAll()
+
+                        if (!translatedSynopsis.isNullOrBlank()) {
+                            animeDetails = animeDetails.copy(synopsis = translatedSynopsis)
+                        }
+
+                        translator.close()
+                    }
+
+                    val successState = AnimeDetailsState.Success(
+                        details = animeDetails, news = animeNews
                     )
+                    detailsCache[id] = successState
+                    _detailState.value = successState
                 }
             } catch (e: Exception) {
                 _detailState.value = AnimeDetailsState.Error(
@@ -125,7 +180,11 @@ class AnimeViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun loadExplorer() {
+    fun loadExplorer(forceRefresh: Boolean = false) {
+        if (!forceRefresh && _explorerState.value is AnimeExplorerState.Success) {
+            return
+        }
+
         viewModelScope.launch {
             _explorerState.value = AnimeExplorerState.Loading
             try {
@@ -133,24 +192,56 @@ class AnimeViewModel(application: Application) : AndroidViewModel(application) {
                 val sfw = (!settings.showNSFW).toString()
 
                 coroutineScope {
-                    val genresDeferred = async {
-                        RetrofitClient.api.getAnimeGenres(sfw = sfw)
-                    }
-                    val newsDeferred = async {
-                        RetrofitClient.api.getNews()
-                    }
-                    val seasonNowDeferred = async {
-                        RetrofitClient.api.getAnimeSeasonsNow(sfw = sfw)
-                    }
+                    val genresDeferred = async { RetrofitClient.api.getAnimeGenres(sfw = sfw) }
+                    val newsDeferred = async { RetrofitClient.api.getNews() }
+                    val seasonNowDeferred =
+                        async { RetrofitClient.api.getAnimeSeasonsNow(sfw = sfw) }
 
                     val genresResponse = genresDeferred.await()
                     val newsResponse = newsDeferred.await()
                     val seasonNowResponse = seasonNowDeferred.await()
 
+                    var genres = genresResponse.data
+                    var news = newsResponse.data
+                    val seasonNow = seasonNowResponse.data
+
+                    if (settings.translate) {
+                        val translator = TranslationService()
+
+                        val genresJobs = genres.map { genre ->
+                            async {
+                                val translated = translator.translate(genre.name)
+                                if (!translated.isNullOrBlank()) {
+                                    genre.copy(name = translated)
+                                } else genre
+                            }
+                        }
+
+                        val newsJobs = news.map { newsItem ->
+                            async {
+                                val limitedExcerpt = newsItem.excerpt.take(200)
+                                val titleDeferred = async { translator.translate(newsItem.title) }
+                                val excerptDeferred = async { translator.translate(limitedExcerpt) }
+
+                                val translatedTitle = titleDeferred.await()
+                                val translatedExcerpt = excerptDeferred.await()
+
+                                newsItem.copy(
+                                    title = if (!translatedTitle.isNullOrBlank()) translatedTitle else newsItem.title,
+                                    excerpt = if (!translatedExcerpt.isNullOrBlank()) translatedExcerpt else limitedExcerpt
+                                )
+                            }
+                        }
+
+                        genres = genresJobs.awaitAll()
+                        news = newsJobs.awaitAll()
+                        translator.close()
+                    }
+
                     _explorerState.value = AnimeExplorerState.Success(
-                        genres = genresResponse.data,
-                        news = newsResponse.data,
-                        seasonNow = seasonNowResponse.data
+                        genres = genres,
+                        news = news,
+                        seasonNow = seasonNow
                     )
                 }
             } catch (e: Exception) {

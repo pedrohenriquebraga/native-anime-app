@@ -12,7 +12,7 @@ data class AnimeGenresResponse(
 data class AnimeGenre(
     @SerialName("mal_id")
     val id: Int,
-    val name: String,
+    var name: String,
     val url: String,
     val count: Int? = null
 )
