@@ -2,4 +2,14 @@
 <resources>
 
     <style name="Theme.TsukiPlay" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.TsukiPlay.Splash" parent="Theme.SplashScreen">
+        <!-- Background color using app launcher background color -->
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <!-- App logo icon -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_app_logo</item>
+        <!-- Animation duration -->
+        <item name="windowSplashScreenAnimationDuration">500</item>
+        <!-- Post splash screen theme -->
+        <item name="postSplashScreenTheme">@style/Theme.TsukiPlay</item>
+    </style>
 </resources>

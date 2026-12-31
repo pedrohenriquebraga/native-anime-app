@@ -5,18 +5,18 @@ plugins {
 }
 
 android {
-    namespace = "com.flowapps.tsukiplay"
+    namespace = "com.flowapps.AnimeApp"
     compileSdk {
         version = release(37)
     }
     compileSdkMinor = 1
 
     defaultConfig {
-        applicationId = "com.flowapps.tsukiplay"
+        applicationId = "com.flowapps.AnimeApp"
         minSdk = 24
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 15
+        versionName = "0.0.15"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -39,6 +39,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.core.splashscreen)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

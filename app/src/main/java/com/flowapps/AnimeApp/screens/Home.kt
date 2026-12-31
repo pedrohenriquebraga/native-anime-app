@@ -1,0 +1,76 @@
+package com.flowapps.AnimeApp.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.flowapps.AnimeApp.components.AnimesSliderComponent
+import com.flowapps.AnimeApp.components.FeaturedAnimeSliderComponent
+import com.flowapps.AnimeApp.data.views.AnimeUIState
+import com.flowapps.AnimeApp.data.models.toAnimeItem
+
+@Composable
+fun HomeScreen(
+    modifier: Modifier = Modifier,
+    onAnimePress: (id: Int) -> Unit,
+    uiState: AnimeUIState,
+    onRetry: () -> Unit
+) {
+
+
+    when (uiState) {
+        is AnimeUIState.Loading -> {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
+        }
+
+        is AnimeUIState.Error -> {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(text = uiState.message)
+                Spacer(modifier = Modifier.height(12.dp))
+                Button(onClick = onRetry) {
+                    Text("Tentar novamente")
+                }
+            }
+        }
+
+        is AnimeUIState.Success -> {
+            LazyColumn(
+                modifier = modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+            ) {
+                item {
+                FeaturedAnimeSliderComponent(animes = uiState.topAnimes.shuffled().take(10), onAnimePress = onAnimePress)
+                    AnimesSliderComponent(
+                        title = "Popular",
+                        animes = uiState.topAnimes,
+                        onAnimePress = onAnimePress
+                    )
+                    AnimesSliderComponent(
+                        title = "Recomendados",
+                        animes = uiState.recommendations.shuffled().map { it.toAnimeItem() },
+                        onAnimePress = onAnimePress
+                    )
+                }
+            }
+        }
+    }
+}
