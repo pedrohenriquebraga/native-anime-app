@@ -36,6 +36,7 @@ import com.flowapps.tsukiplay.data.views.AnimeViewModel
 import com.flowapps.tsukiplay.data.views.SettingsViewModel
 import com.flowapps.tsukiplay.screens.AnimeDetailsScreen
 import com.flowapps.tsukiplay.screens.ExplorerScreen
+import com.flowapps.tsukiplay.screens.FavoritesScreen
 import com.flowapps.tsukiplay.screens.HomeScreen
 import com.flowapps.tsukiplay.screens.SettingsScreen
 
@@ -152,6 +153,10 @@ fun AppNavigation(
                         animeViewModel.loadExplorer()
                     }
                 )
+            }
+
+            composable("favorites") {
+                FavoritesScreen()
             }
 
             composable("settings") {

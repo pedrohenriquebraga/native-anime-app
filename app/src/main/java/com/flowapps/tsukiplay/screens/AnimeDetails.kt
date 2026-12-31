@@ -12,11 +12,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.magnifier
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.StarRate
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,6 +46,14 @@ import coil3.compose.AsyncImage
 import com.flowapps.tsukiplay.R
 import com.flowapps.tsukiplay.components.NewsSliderComponent
 import com.flowapps.tsukiplay.components.TrailerPlayerComponent
+import com.flowapps.tsukiplay.data.models.AnimeGenre
+import com.flowapps.tsukiplay.data.models.AnimeImage
+import com.flowapps.tsukiplay.data.models.AnimeItem
+import com.flowapps.tsukiplay.data.models.ImageFormat
+import com.flowapps.tsukiplay.data.models.NewsImageFormat
+import com.flowapps.tsukiplay.data.models.NewsImages
+import com.flowapps.tsukiplay.data.models.NewsItem
+import com.flowapps.tsukiplay.data.models.TrailerData
 import com.flowapps.tsukiplay.data.views.AnimeDetailsState
 import com.flowapps.tsukiplay.ui.theme.TsukiPlayTheme
 
@@ -88,9 +101,9 @@ fun AnimeDetailsScreen(
             val anime = detailsState.details
             val news = detailsState.news
             val genres = if (!anime.genres.isNullOrEmpty())
-                anime.genres.map { it -> it.name}
+                anime.genres.map { it -> it.name }
                     .joinToString(", ")
-                else ""
+            else ""
 
             LazyColumn(
                 modifier = modifier
@@ -130,6 +143,24 @@ fun AnimeDetailsScreen(
                                 .align(Alignment.BottomStart)
                                 .padding(16.dp),
                         ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.End
+                            ) {
+                                FilledIconButton(
+                                    onClick = {},
+                                    modifier = Modifier.size(64.dp),
+                                    colors = IconButtonDefaults.filledIconButtonColors(
+                                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                        contentColor = MaterialTheme.colorScheme.primary
+                                    )
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.FavoriteBorder,
+                                        contentDescription = "Favoritar",
+                                    )
+                                }
+                            }
                             Text(
                                 text = anime.titleEnglish ?: anime.title,
                                 fontWeight = FontWeight.Bold,
@@ -222,6 +253,57 @@ fun AnimeDetailsScreen(
 @Composable
 fun AnimeDetailsPreview() {
     TsukiPlayTheme {
-//        AnimeDetailsScreen()
+        val sampleAnime = AnimeItem(
+            id = 1,
+            titles = emptyList(),
+            title = "Cowboy Bebop",
+            titleEnglish = "Cowboy Bebop",
+            titleJapanese = "カウボーイビバップ",
+            titleSynonyms = null,
+            genres = listOf(
+                AnimeGenre(id = 1, name = "Action", url = "", count = null),
+                AnimeGenre(id = 2, name = "Sci-Fi", url = "", count = null),
+                AnimeGenre(id = 3, name = "Adventure", url = "", count = null)
+            ),
+            url = "",
+            images = AnimeImage(
+                jpg = ImageFormat(url = "", smallImageUrl = "", largeImageUrl = ""),
+                webp = ImageFormat(url = "", smallImageUrl = "", largeImageUrl = "")
+            ),
+            type = "TV",
+            episodes = 26,
+            year = 1998,
+            duration = "24 min per ep",
+            rating = "R - 17+ (violence & profanity)",
+            subtitle = null,
+            synopsis = "Enter a world of bounty hunters, spaceships, and futuristic jazz in Cowboy Bebop. Follow Spike Spiegel and Jet Black as they traverse the solar system in search of bounties, facing ghosts from their pasts while trying to make a living.",
+            score = 8.75,
+            trailer = TrailerData(youtubeId = "gPyj3i8cbSE")
+        )
+
+        val sampleNews = listOf(
+            NewsItem(
+                id = 1,
+                url = "",
+                title = "Cowboy Bebop Anniversary Announced",
+                date = "2023-10-01",
+                author = "AnimeNewsBot",
+                authorUrl = "",
+                forumUrl = "",
+                images = NewsImages(jpg = NewsImageFormat(url = null)),
+                comments = 42,
+                excerpt = "A special anniversary event for Cowboy Bebop has been announced with new merchandise and screenings."
+            )
+        )
+
+        AnimeDetailsScreen(
+            detailsState = AnimeDetailsState.Success(
+                details = sampleAnime,
+                news = sampleNews
+            ),
+            onLoadDetails = {},
+            onTitleChange = {},
+            animeId = 1
+        )
     }
 }
