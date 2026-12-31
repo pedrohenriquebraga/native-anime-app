@@ -32,7 +32,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.flowapps.tsukiplay.components.HeaderComponent
+import com.flowapps.tsukiplay.data.models.FavoriteItem
+import com.flowapps.tsukiplay.data.views.AnimeDetailsState
 import com.flowapps.tsukiplay.data.views.AnimeViewModel
+import com.flowapps.tsukiplay.data.views.FavoritesViewModel
 import com.flowapps.tsukiplay.data.views.SettingsViewModel
 import com.flowapps.tsukiplay.screens.AnimeDetailsScreen
 import com.flowapps.tsukiplay.screens.ExplorerScreen
@@ -58,6 +61,9 @@ fun AppNavigation(
     animeViewModel: AnimeViewModel = viewModel()
 ) {
     val uiState by animeViewModel.uiState.collectAsState()
+    val favoritesViewModel: FavoritesViewModel = viewModel()
+    val favorites by favoritesViewModel.favoritesState.collectAsState()
+
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
@@ -156,7 +162,14 @@ fun AppNavigation(
             }
 
             composable("favorites") {
-                FavoritesScreen()
+                FavoritesScreen(
+                    favorites = favorites,
+                    onAnimePress = { id ->
+                        navController.navigate("details/$id") {
+                            restoreState = true
+                        }
+                    }
+                )
             }
 
             composable("settings") {
@@ -177,12 +190,27 @@ fun AppNavigation(
             ) { backEntry ->
                 val animeId = backEntry.arguments?.getInt("animeId") ?: return@composable
                 val detailsState by animeViewModel.detailState.collectAsState()
+                val isFavorite = favorites.data.any { it.id == animeId }
 
                 AnimeDetailsScreen(
                     onLoadDetails = { it -> animeViewModel.loadAnimeDetails(it) },
                     detailsState = detailsState,
                     animeId = animeId,
-                    onTitleChange = { it -> detailTitle = it }
+                    onTitleChange = { it -> detailTitle = it },
+                    isFavorite = isFavorite,
+                    onToggleFavorite = {
+                        if (detailsState is AnimeDetailsState.Success) {
+                            val anime = (detailsState as AnimeDetailsState.Success).details
+                            val favoriteItem = FavoriteItem(
+                                id = anime.id,
+                                title = anime.titleEnglish ?: anime.title,
+                                episodes = anime.episodes,
+                                year = anime.year,
+                                imageUrl = anime.images.jpg.largeImageUrl
+                            )
+                            favoritesViewModel.toggleFavorite(favoriteItem)
+                        }
+                    }
                 )
             }
         }

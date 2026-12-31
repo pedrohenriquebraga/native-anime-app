@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.magnifier
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.StarRate
 import androidx.compose.material3.Button
@@ -63,7 +64,9 @@ fun AnimeDetailsScreen(
     detailsState: AnimeDetailsState,
     onLoadDetails: (animeId: Int) -> Unit,
     onTitleChange: (title: String) -> Unit,
-    animeId: Int
+    animeId: Int,
+    isFavorite: Boolean = false,
+    onToggleFavorite: () -> Unit = {}
 ) {
     var textCollapsed by remember { mutableStateOf(true) }
 
@@ -144,19 +147,19 @@ fun AnimeDetailsScreen(
                                 .padding(16.dp),
                         ) {
                             Row(
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
                                 horizontalArrangement = Arrangement.End
                             ) {
                                 FilledIconButton(
-                                    onClick = {},
+                                    onClick = onToggleFavorite,
                                     modifier = Modifier.size(64.dp),
                                     colors = IconButtonDefaults.filledIconButtonColors(
-                                        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                                        contentColor = MaterialTheme.colorScheme.primary
+                                        containerColor = if (isFavorite) MaterialTheme.colorScheme.primary else  MaterialTheme.colorScheme.surfaceContainer,
+                                        contentColor = if (isFavorite) MaterialTheme.colorScheme.onPrimary else  MaterialTheme.colorScheme.onSurface
                                     )
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.FavoriteBorder,
+                                        imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                                         contentDescription = "Favoritar",
                                     )
                                 }
