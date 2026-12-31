@@ -59,6 +59,7 @@ import com.flowapps.tsukiplay.R
 import com.flowapps.tsukiplay.components.AnimeCardRowComponent
 import com.flowapps.tsukiplay.components.AnimesSliderComponent
 import com.flowapps.tsukiplay.components.NewsSliderComponent
+import com.flowapps.tsukiplay.components.SearchComponent
 import com.flowapps.tsukiplay.data.views.AnimeExplorerState
 import com.flowapps.tsukiplay.data.views.SearchUiState
 import com.flowapps.tsukiplay.ui.theme.TsukiPlayTheme
@@ -115,98 +116,28 @@ fun ExplorerScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 item {
-                    val inputShape = RoundedCornerShape(
-                        topStart = 16.dp,
-                        bottomStart = 16.dp,
-                        topEnd = 0.dp,
-                        bottomEnd = 0.dp
-                    )
-
-                    val buttonShape = RoundedCornerShape(
-                        topStart = 0.dp,
-                        bottomStart = 0.dp,
-                        topEnd = 16.dp,
-                        bottomEnd = 16.dp
-                    )
-
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        TextField(
-                            value = searchQuery,
-                            onValueChange = {
-                                searchQuery = it
-                                if (it.isBlank() && selectedGenreName == null) {
-                                    onClearSearch()
-                                }
-                            },
-                            maxLines = 1,
-                            singleLine = true,
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                            keyboardActions = KeyboardActions(
-                                onSearch = {
-                                    if (searchQuery.isNotBlank()) {
-                                        selectedGenreName = null
-                                        onSearch(searchQuery.trim(), null)
-                                    }
-                                }
-                            ),
-                            trailingIcon = {
-                                if (searchQuery.isNotEmpty()) {
-                                    IconButton(
-                                        onClick = {
-                                            searchQuery = ""
-                                        }
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Close,
-                                            contentDescription = "Limpar texto"
-                                        )
-                                    }
-                                }
-                            },
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(56.dp)
-                                .clip(inputShape),
-                            colors = TextFieldDefaults.colors(
-                                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                                focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                focusedIndicatorColor = Color.Transparent,
-                                unfocusedIndicatorColor = Color.Transparent,
-                                disabledIndicatorColor = Color.Transparent
-                            ),
-                            textStyle = TextStyle(fontSize = 18.sp),
-                            label = { Text(text = "Pesquisar Anime") }
-                        )
-
-                        FilledIconButton(
-                            onClick = {
+                    SearchComponent(
+                        searchQuery = searchQuery,
+                        onSearch = {
+                            selectedGenreName = null
+                            onSearch(searchQuery.trim(), null)
+                        },
+                        onClearSearch = {
+                            searchQuery = ""
+                        },
+                        onKeyboardSearch = {
+                            if (searchQuery.isNotBlank()) {
                                 selectedGenreName = null
                                 onSearch(searchQuery.trim(), null)
-                            },
-                            enabled = searchQuery.isNotBlank(),
-                            shape = buttonShape,
-                            colors = IconButtonDefaults.filledIconButtonColors(
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary,
-                                disabledContainerColor = Color.Gray,
-                                disabledContentColor = Color.White.copy(alpha = 0.7f)
-                            ),
-                            modifier = Modifier
-                                .height(56.dp)
-                                .width(60.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Search,
-                                contentDescription = "Pesquisar"
-                            )
+                            }
+                        },
+                        onValueChange = { value ->
+                            searchQuery = value
+                            if (value.isBlank() && selectedGenreName == null) {
+                                onClearSearch()
+                            }
                         }
-                    }
+                    )
                 }
 
                 if (searchState !is SearchUiState.Idle || selectedGenreName != null) {

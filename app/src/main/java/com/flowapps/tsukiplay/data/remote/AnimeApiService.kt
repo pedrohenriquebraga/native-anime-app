@@ -3,6 +3,7 @@ package com.flowapps.tsukiplay.data.remote
 import com.flowapps.tsukiplay.data.models.AnimeGenresResponse
 import com.flowapps.tsukiplay.data.models.AnimeResponse
 import com.flowapps.tsukiplay.data.models.AnimesResponse
+import com.flowapps.tsukiplay.data.models.AnimesSearchResponse
 import com.flowapps.tsukiplay.data.models.NewsResponse
 import com.flowapps.tsukiplay.data.models.RecommendationsResponse
 import retrofit2.http.GET
@@ -16,7 +17,7 @@ interface AnimeApiService {
         @Query("q") q: String? = null,
         @Query("genres") genre: Int? = null,
         @Query("limit") limit: Int = 50,
-    ): AnimesResponse
+    ): AnimesSearchResponse
 
     @GET("top/anime")
     suspend fun getTopAnimes(

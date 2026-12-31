@@ -19,6 +19,12 @@ data class AnimesResponse(
 )
 
 @Serializable
+data class AnimesSearchResponse(
+    val pagination: Pagination,
+    val data: List<AnimeItem>?
+)
+
+@Serializable
 data class AnimeResponse(
     val data: AnimeItem
 )

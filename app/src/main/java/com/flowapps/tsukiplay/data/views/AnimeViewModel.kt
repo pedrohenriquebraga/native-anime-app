@@ -262,7 +262,7 @@ class AnimeViewModel(application: Application) : AndroidViewModel(application) {
                     val response = RetrofitClient.api.searchAnimesByQueryOrGenre(
                         q = query?.trim(), genre = genreId
                     )
-                    _searchState.value = SearchUiState.Success(response.data)
+                    _searchState.value = SearchUiState.Success(response.data ?: emptyList())
                 } catch (e: Exception) {
                     _searchState.value = SearchUiState.Error(
                         e.localizedMessage ?: "Não foi possível realizar a busca"
