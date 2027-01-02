@@ -37,7 +37,7 @@ sealed interface AnimeDetailsState {
 sealed interface AnimeExplorerState {
     data object Loading : AnimeExplorerState
     data class Success(
-        val genres: List<AnimeGenre>, val news: List<NewsItem>, val seasonNow: List<AnimeItem>
+        val genres: List<AnimeGenre>, val news: List<NewsItem>, val seasonNow: List<AnimeItem>?
     ) : AnimeExplorerState
 
     data class Error(val message: String) : AnimeExplorerState

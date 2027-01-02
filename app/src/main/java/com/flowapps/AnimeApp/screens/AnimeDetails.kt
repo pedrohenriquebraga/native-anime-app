@@ -186,7 +186,7 @@ fun AnimeDetailsScreen(
                                     modifier = Modifier.size(15.dp)
                                 )
                                 Text(
-                                    text = " ${anime.score} de 10",
+                                    text = if (anime.score != null) " ${anime.score} de 10" else "Sem nota",
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Light,
                                     color = Color.Gray

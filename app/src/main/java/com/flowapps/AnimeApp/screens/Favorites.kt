@@ -25,7 +25,6 @@ import com.flowapps.AnimeApp.components.AnimeCardRowComponent
 import com.flowapps.AnimeApp.components.SearchComponent
 import com.flowapps.AnimeApp.data.models.AnimeImage
 import com.flowapps.AnimeApp.data.models.AnimeItem
-import com.flowapps.AnimeApp.data.models.FavoriteItem
 import com.flowapps.AnimeApp.data.models.Favorites
 import com.flowapps.AnimeApp.data.models.ImageFormat
 import com.flowapps.AnimeApp.ui.theme.TsukiPlayTheme
@@ -76,28 +75,8 @@ fun FavoritesScreen(
             }
         } else {
             items(filteredFavorites, key = { it.id }) { item ->
-                val animeItem = AnimeItem(
-                    id = item.id,
-                    titles = emptyList(),
-                    title = item.title,
-                    titleEnglish = item.title,
-                    titleJapanese = null,
-                    titleSynonyms = null,
-                    genres = null,
-                    url = "",
-                    images = AnimeImage(
-                        jpg = ImageFormat(url = item.imageUrl ?: "", smallImageUrl = item.imageUrl ?: "", largeImageUrl = item.imageUrl ?: ""),
-                        webp = ImageFormat(url = item.imageUrl ?: "", smallImageUrl = item.imageUrl ?: "", largeImageUrl = item.imageUrl ?: "")
-                    ),
-                    type = "",
-                    episodes = item.episodes,
-                    year = item.year,
-                    duration = "",
-                    rating = "",
-                    trailer = null
-                )
                 AnimeCardRowComponent(
-                    anime = animeItem,
+                    anime = item,
                     onAnimePress = onAnimePress
                 )
             }
@@ -112,12 +91,11 @@ fun FavoritesPreview() {
         FavoritesScreen(
             favorites = Favorites(
                 data = listOf(
-                    FavoriteItem(
+                    AnimeItem(
                         id = 1,
                         title = "Cowboy Bebop",
                         episodes = 26,
                         year = 1998,
-                        imageUrl = null
                     )
                 )
             ),

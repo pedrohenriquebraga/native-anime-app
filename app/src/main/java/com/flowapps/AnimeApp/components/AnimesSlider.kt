@@ -55,7 +55,7 @@ fun AnimesSliderComponent(
             items(animes) { anime ->
                 val subtitle = listOfNotNull(
                     anime.year,
-                    anime.episodes?.let { "$it episódios" }
+                    if (anime.type != "Movie") anime.episodes?.let { "$it episódios" } else "Filme"
                 ).joinToString(" - ")
 
                 Column(

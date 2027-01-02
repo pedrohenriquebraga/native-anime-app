@@ -297,17 +297,21 @@ fun ExplorerScreen(
                             }
                         }
 
-                        item {
-                            Column(
-                                verticalArrangement = Arrangement.spacedBy(12.dp),
-                                modifier = Modifier.padding(horizontal = 10.dp)
-                            ) {
-                                AnimesSliderComponent(
-                                    animes = seasonNow,
-                                    onAnimePress = onAnimePress,
-                                    title = "Animes da temporada"
-                                )
-                            }
+                        if (!seasonNow.isNullOrEmpty()) {
+                            item {
+                                Column(
+                                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                                    modifier = Modifier.padding(horizontal = 10.dp)
+                                ) {
+                                    AnimesSliderComponent(
+                                        animes = seasonNow,
+                                        onAnimePress = onAnimePress,
+                                        title = "Animes da temporada"
+                                    )
+                                }
+
+                        }
+
                         }
                     }
                 }

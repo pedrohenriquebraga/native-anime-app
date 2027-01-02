@@ -65,7 +65,7 @@ fun AnimeCardRowComponent(
             )
             val subtitle = listOfNotNull(
                 anime.year?.toString(),
-                anime.episodes?.let { "$it episódios" }
+                if (anime.type != "Movie") anime.episodes?.let { "$it episódios" } else "Filme"
             ).joinToString(" - ")
             if (subtitle.isNotEmpty()) {
                 Text(

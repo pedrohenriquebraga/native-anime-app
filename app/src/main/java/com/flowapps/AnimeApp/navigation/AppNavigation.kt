@@ -32,7 +32,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.flowapps.AnimeApp.components.HeaderComponent
-import com.flowapps.AnimeApp.data.models.FavoriteItem
+import com.flowapps.AnimeApp.data.models.AnimeItem
 import com.flowapps.AnimeApp.data.views.AnimeDetailsState
 import com.flowapps.AnimeApp.data.views.AnimeViewModel
 import com.flowapps.AnimeApp.data.views.FavoritesViewModel
@@ -201,14 +201,7 @@ fun AppNavigation(
                     onToggleFavorite = {
                         if (detailsState is AnimeDetailsState.Success) {
                             val anime = (detailsState as AnimeDetailsState.Success).details
-                            val favoriteItem = FavoriteItem(
-                                id = anime.id,
-                                title = anime.titleEnglish ?: anime.title,
-                                episodes = anime.episodes,
-                                year = anime.year,
-                                imageUrl = anime.images.jpg.largeImageUrl
-                            )
-                            favoritesViewModel.toggleFavorite(favoriteItem)
+                            favoritesViewModel.toggleFavorite(anime)
                         }
                     }
                 )

@@ -4,6 +4,7 @@ import com.flowapps.AnimeApp.data.models.AnimeGenresResponse
 import com.flowapps.AnimeApp.data.models.AnimeResponse
 import com.flowapps.AnimeApp.data.models.AnimesResponse
 import com.flowapps.AnimeApp.data.models.AnimesSearchResponse
+import com.flowapps.AnimeApp.data.models.AnimesSeasonNowResponse
 import com.flowapps.AnimeApp.data.models.NewsResponse
 import com.flowapps.AnimeApp.data.models.RecommendationsResponse
 import retrofit2.http.GET
@@ -54,5 +55,5 @@ interface AnimeApiService {
     @GET("/seasons/now")
     suspend fun getAnimeSeasonsNow(
         @Query("sfw") sfw: String = "false"
-    ): AnimesResponse
+    ): AnimesSeasonNowResponse
 }

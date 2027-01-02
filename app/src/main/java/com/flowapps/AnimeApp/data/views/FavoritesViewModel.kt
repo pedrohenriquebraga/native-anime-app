@@ -3,7 +3,7 @@ package com.flowapps.AnimeApp.data.views
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.flowapps.AnimeApp.data.models.FavoriteItem
+import com.flowapps.AnimeApp.data.models.AnimeItem
 import com.flowapps.AnimeApp.data.models.Favorites
 import com.flowapps.AnimeApp.stores.FavoritesStore
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,7 +24,7 @@ class FavoritesViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    fun toggleFavorite(item: FavoriteItem) {
+    fun toggleFavorite(item: AnimeItem) {
         viewModelScope.launch {
             favoritesStore.updateFavorites { current ->
                 val exists = current.data.any { it.id == item.id }
